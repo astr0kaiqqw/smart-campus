@@ -16,3 +16,5 @@ class CampusTests(unittest.TestCase):
         self.assertEqual(BOOKINGS, before)
     def test_past(self): self.assertFalse(check(0, 10)[0])
     def test_invalid_type(self): self.assertFalse(check(100, '121')[0])
+    def test_121_feedback(self):
+        self.assertEqual(check(100, 121), (False, 'Duration cannot exceed 120 minutes. Enter 1 to 120 minutes.'))

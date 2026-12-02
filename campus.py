@@ -6,7 +6,9 @@ def check(start, duration, now=0, blocked=False, bookings=BOOKINGS):
         return False, 'Enter integer minutes.'
     if start <= now:
         return False, 'Start time must be in the future.'
-    if duration <= 0 or duration > 120:
+    if duration > 120:
+        return False, 'Duration cannot exceed 120 minutes. Enter 1 to 120 minutes.'
+    if duration <= 0:
         return False, 'Invalid duration.'
     if blocked:
         return False, 'Room is blocked.'
